@@ -7,9 +7,11 @@
 ![Engine](https://img.shields.io/badge/engine-Tank%20Trouble%20v3.1.1-1b7f5e?style=flat-square)
 ![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.3-339933?style=flat-square&logo=node.js&logoColor=white)
 ![Tournament](https://img.shields.io/badge/tournament-1%2C050%20games-1d6fa5?style=flat-square)
-![Report](https://img.shields.io/badge/report-live%20interactive-c25e1e?style=flat-square)
+[![Report](https://img.shields.io/badge/report-live%20interactive-c25e1e?style=flat-square)](https://tank-bench.pages.dev/)
 
 **English** · [简体中文](README.zh-CN.md)
+
+📊 **First campaign report:** [中文](https://tank-bench.pages.dev/) · [English](https://tank-bench.pages.dev/en/)
 
 ![1v1 duel: dsh·max vs codex·high](assets/readme/hero-1v1.gif)
 
@@ -17,24 +19,24 @@
 
 ## Contents
 
-- [Why this exists](#why-this-exists)
-- [How a run works](#how-a-run-works)
+- [Overview](#overview)
+- [Evaluation protocol](#evaluation-protocol)
+- [Results](#results)
 - [Demo](#demo)
-- [Results so far](#results-so-far)
 - [Quick start](#quick-start)
 - [Repository layout](#repository-layout)
 - [Guardrails](#guardrails)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
-- [Data and the full report](#data-and-the-full-report)
+- [Data and reproducibility](#data-and-reproducibility)
 
-## Why this exists
+## Overview
 
 Most coding-agent evaluations are single-shot: the model completes a function, tests run, a number appears. Tank Bench instead measures end-to-end engineering over hours. The agent must read a real-time physics engine, implement maze navigation and bank-shot aiming, weigh aggression against evasion, respect a per-tick CPU budget, and iterate through its own local test matches before freezing `bot/bot.js` (or `bot/bot.wasm`).
 
 The harness is deliberately small and model-agnostic: a clean kit, a container, and a fixed prompt are enough to compare models, coding harnesses, and reasoning-effort settings on the same coordinate system.
 
-## How a run works
+## Evaluation protocol
 
 | Step | What happens |
 |---|---|
@@ -46,23 +48,9 @@ The harness is deliberately small and model-agnostic: a clean kit, a container, 
 
 The task itself is a 60 TPS deterministic tank battle with ricocheting shells, six special weapons (laser, homing missile, frag bomb, mine, shotgun, gatling gun), and 1v1 / FFA / team modes. Agents get a strict 120 ms init budget and a token-bucket CPU budget (100 ms initial, +2 ms per tick, 70 ms max per step).
 
-## Demo
+## Results
 
-Three recorded demo clips rendered from real engine replays (not scored):
-
-<p align="center">
-  <img src="assets/readme/modes.gif" alt="1v1, FFA and 2v2 modes" width="100%">
-  <br>
-  <sub>1v1 duel · 4-tank FFA · 2v2 team play</sub>
-</p>
-
-<p align="center">
-  <img src="assets/readme/weapons.gif" alt="Six special weapons" width="100%">
-  <br>
-  <sub>Laser · homing missile · frag bomb · mine · shotgun · gatling gun</sub>
-</p>
-
-## Results so far
+> 📊 **Full interactive report** — methodology, all charts, game replays, and detailed caveats: **[中文](https://tank-bench.pages.dev/)** · **[English](https://tank-bench.pages.dev/en/)**
 
 The first campaign ran **DeepSeek-V4.1-Flash (1214)** across **3 harnesses × 3 reasoning efforts** — 9 independent sessions, all delivered a valid bot with zero CPU timeouts, and 1,050 tournament games were played against the anchor pool.
 
@@ -76,7 +64,21 @@ The first campaign ran **DeepSeek-V4.1-Flash (1214)** across **3 harnesses × 3 
 - **Cost–strength Pareto frontier**: `pi·low` ($0.72, 44.4 min, 1839) and `dsh·max` ($1.41, 61.6 min, 1988). Codex consumed 51% of total API spend ($9.30 of $18.07) without a matching rating edge.
 - **Evaluation lens matters**: 15 cyclic dominance relations exist among the 15 entrants, so a single rating cannot capture every matchup.
 
-Read the full interactive report: **[tank-bench.pages.dev](https://tank-bench.pages.dev/)** · [English edition](https://tank-bench.pages.dev/en/)
+## Demo
+
+Recorded demo clips rendered from real engine replays (not scored):
+
+<p align="center">
+  <img src="assets/readme/modes.gif" alt="1v1, FFA and 2v2 modes" width="100%">
+  <br>
+  <sub>1v1 duel · 4-tank FFA · 2v2 team play</sub>
+</p>
+
+<p align="center">
+  <img src="assets/readme/weapons.gif" alt="Six special weapons" width="100%">
+  <br>
+  <sub>Laser · homing missile · frag bomb · mine · shotgun · gatling gun</sub>
+</p>
 
 ## Quick start
 
@@ -141,8 +143,8 @@ Not committed: `runs/` (experiment archives and logs) and the unpacked `kit/` wo
 
 Phase 1 (DeepSeek-V4.1-Flash × 3 harnesses × 3 efforts) is complete. Phase 2 extends the same stack to **more Chinese models × more harnesses** (Qwen, GLM, Kimi, MiniMax, …) with 1v1 / FFA / 2v2 tournaments and cost–strength analysis. See [NEXTPLAN.md](NEXTPLAN.md) for the plan (in Chinese).
 
-## Data and the full report
+## Data and reproducibility
 
-Experiment archives (`runs/`) are excluded from git; the kit tarball is included with the online `submit` flow stripped out. The interactive report for the first campaign is published at **[tank-bench.pages.dev](https://tank-bench.pages.dev/)** (English: [/en/](https://tank-bench.pages.dev/en/)).
+Experiment archives (`runs/`) are not committed; the kit tarball is bundled with the online `submit` flow stripped out. Reproducing a campaign only requires an API key and the commands in [Quick start](#quick-start).
 
-For the complete project specification, protocol details, and constraints, see **[AGENT.md](AGENT.md)** (Chinese; canonical).
+The published report is linked at the top of this page and under [Results](#results). For the complete project specification, protocol details, and constraints, see **[AGENT.md](AGENT.md)** (Chinese; canonical).

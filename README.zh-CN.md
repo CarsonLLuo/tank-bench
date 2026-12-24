@@ -7,9 +7,11 @@
 ![Engine](https://img.shields.io/badge/engine-Tank%20Trouble%20v3.1.1-1b7f5e?style=flat-square)
 ![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.3-339933?style=flat-square&logo=node.js&logoColor=white)
 ![Tournament](https://img.shields.io/badge/tournament-1%2C050%20games-1d6fa5?style=flat-square)
-![Report](https://img.shields.io/badge/report-live%20interactive-c25e1e?style=flat-square)
+[![Report](https://img.shields.io/badge/report-live%20interactive-c25e1e?style=flat-square)](https://tank-bench.pages.dev/)
 
 [English](README.md) · **简体中文**
+
+📊 **第一阶段评测报告：** [中文](https://tank-bench.pages.dev/) · [English](https://tank-bench.pages.dev/en/)
 
 ![1v1 单挑：dsh·max vs codex·high](assets/readme/hero-1v1.gif)
 
@@ -17,24 +19,24 @@
 
 ## 目录
 
-- [为什么做这个](#为什么做这个)
-- [单次评测流程](#单次评测流程)
+- [概览](#概览)
+- [评测协议](#评测协议)
+- [结果](#结果)
 - [演示](#演示)
-- [第一阶段结果](#第一阶段结果)
 - [快速开始](#快速开始)
 - [仓库结构](#仓库结构)
 - [核心红线](#核心红线)
 - [局限性](#局限性)
 - [后续计划](#后续计划)
-- [数据与完整报告](#数据与完整报告)
+- [数据与复现](#数据与复现)
 
-## 为什么做这个
+## 概览
 
 多数编程 Agent 评测是单轮的：补全一个函数、跑测试、出一个分数。Tank Bench 衡量的则是持续数小时的端到端工程能力。Agent 需要阅读一个实时物理引擎，实现迷宫寻路与多段反弹瞄准，在进攻与规避之间权衡策略，守住每帧 CPU 预算，并在多轮本地自测中持续迭代，最终冻结 `bot/bot.js`（或 `bot/bot.wasm`）。
 
 框架刻意保持轻量且与模型无关：一份干净工具包、一个容器、一条统一提示词，就能在同一坐标系下比较不同模型、不同编程 Harness 与不同推理强度。
 
-## 单次评测流程
+## 评测协议
 
 | 步骤 | 发生了什么 |
 |---|---|
@@ -46,23 +48,9 @@
 
 任务本身是 60 TPS、完全确定性的实时坦克对战：炮弹可多次反弹，拥有六种特殊武器（激光、追踪导弹、破片弹、地雷、霰弹、机枪），支持 1v1 / FFA / 团队模式。Agent 需遵守 120 ms 初始化上限与令牌桶 CPU 预算（初始 100 ms，每步 +2 ms，单步上限 70 ms）。
 
-## 演示
+## 结果
 
-以下三段演示均由真实引擎回放渲染（不计入正式成绩）：
-
-<p align="center">
-  <img src="assets/readme/modes.gif" alt="1v1、FFA 与 2v2 模式" width="100%">
-  <br>
-  <sub>1v1 单挑 · 4 车 FFA 混战 · 2v2 团队战</sub>
-</p>
-
-<p align="center">
-  <img src="assets/readme/weapons.gif" alt="六种特殊武器" width="100%">
-  <br>
-  <sub>激光 · 追踪导弹 · 破片弹 · 地雷 · 霰弹 · 机枪</sub>
-</p>
-
-## 第一阶段结果
+> 📊 **完整交互报告**——评测方法、全部图表、对局回放与详细局限性说明：**[中文](https://tank-bench.pages.dev/)** · **[English](https://tank-bench.pages.dev/en/)**
 
 首轮实验固定 **DeepSeek-V4.1-Flash (1214)**，覆盖 **3 种 Harness × 3 档推理强度**，共 9 次独立会话。9 个组合全部交付通过校验的 Bot，全程零 CPU 超时；随后与锚点池完成 1,050 局锦标赛。
 
@@ -76,7 +64,21 @@
 - **成本–实力帕累托前沿**：`pi·low`（$0.72，44.4 分钟，1839 分）与 `dsh·max`（$1.41，61.6 分钟，1988 分）。Codex 消耗了总 API 费用的 51%（$9.30 / $18.07），却未形成对应的评分优势。
 - **排名依赖评估口径**：15 个参赛者之间存在 15 组循环克制关系，单一评分无法刻画所有对阵。
 
-完整交互报告：**[tank-bench.pages.dev](https://tank-bench.pages.dev/)** · [英文版](https://tank-bench.pages.dev/en/)
+## 演示
+
+以下演示均由真实引擎回放渲染（不计入正式成绩）：
+
+<p align="center">
+  <img src="assets/readme/modes.gif" alt="1v1、FFA 与 2v2 模式" width="100%">
+  <br>
+  <sub>1v1 单挑 · 4 车 FFA 混战 · 2v2 团队战</sub>
+</p>
+
+<p align="center">
+  <img src="assets/readme/weapons.gif" alt="六种特殊武器" width="100%">
+  <br>
+  <sub>激光 · 追踪导弹 · 破片弹 · 地雷 · 霰弹 · 机枪</sub>
+</p>
 
 ## 快速开始
 
@@ -141,8 +143,8 @@ node scripts/tournament.mjs --mode 1v1
 
 第一阶段（DeepSeek-V4.1-Flash × 3 Harness × 3 Effort）已收官。第二阶段将复用同一套框架，横向评测 **更多国产模型 × 更多 Harness**（Qwen、GLM、Kimi、MiniMax 等），扩展 1v1 / FFA / 2v2 联合锦标赛与成本–实力分析。详见 [NEXTPLAN.md](NEXTPLAN.md)。
 
-## 数据与完整报告
+## 数据与复现
 
-实验归档（`runs/`）未纳入 git；工具包随仓库提供并已移除在线 `submit` 流程。首轮实验的交互式学术报告发布在 **[tank-bench.pages.dev](https://tank-bench.pages.dev/)**（英文版：[/en/](https://tank-bench.pages.dev/en/)）。
+实验归档（`runs/`）未纳入 git；工具包随仓库提供并已移除在线 `submit` 流程。复现一次评测只需自备 API Key 并按[快速开始](#快速开始)中的命令执行。
 
-完整的项目说明、协议细节与约束见 **[AGENT.md](AGENT.md)**（唯一事实来源）。
+已发布的评测报告链接位于页面顶部与[结果](#结果)一节。完整的项目说明、协议细节与约束见 **[AGENT.md](AGENT.md)**（唯一事实来源）。
