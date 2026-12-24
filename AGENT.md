@@ -33,6 +33,7 @@
 │   ├── eval.mjs                       # 在独立评测目录执行 validate + 96 局评测 + 合规检查
 │   └── tournament.mjs                 # 同侪锦标赛：所有 bot + 6 锚点互打，生成联合 Glicko-2 排名
 ├── runs/                              # 正式实验归档（bot + 日志 + 分数），不入仓
+├── report/                            # 本地报告生成、中英文报告与 Cloudflare Pages 发布文件，不入仓
 └── kit/                               # 解包后的工具包工作副本，不入仓
 
 /tmp/tank-bench-work/<run-id>/         ← 被测 Agent 的隔离工作区（每次重新解压，归档后清理）

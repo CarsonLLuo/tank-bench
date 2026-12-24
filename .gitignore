@@ -12,4 +12,5 @@ node_modules/
 
 # Generated website and temporary builds
 /dist/
+/report/
 /.report-build-*/
