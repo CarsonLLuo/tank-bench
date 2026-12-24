@@ -1,0 +1,16 @@
+# Local environment and deployment state
+.DS_Store
+.env
+.env.*
+!.env.example
+.wrangler/
+node_modules/
+
+# Benchmark kit and local experiment archives
+/kit/
+/tank-trouble-v3-kit.tar.gz
+/runs/
+
+# Generated website and temporary builds
+/dist/
+/.report-build-*/
