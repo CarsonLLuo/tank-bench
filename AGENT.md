@@ -25,7 +25,7 @@
 ├── assets/readme/                     # README 使用的演示 GIF 与结果图表
 ├── NEXTPLAN.md                        # 第二阶段（国产模型 × Harness 横评）计划
 ├── prompt.md                          # 统一首轮提示词
-├── tank-trouble-v3-kit.tar.gz         # 官方原始工具包压缩包（唯一基准来源，不入仓）
+├── tank-trouble-v3-kit.tar.gz         # 工具包（唯一基准来源；已移除在线 submit 脚本）
 ├── scripts/                           # 运行、评测与锦标赛脚本
 │   ├── run.mjs                        # 单次运行：解包 → 全新 Docker 容器内运行 Harness → 归档结果
 │   ├── sandbox/                       # 被测容器镜像 Dockerfile + 模型 API 单一出口 gateway.mjs
@@ -56,7 +56,7 @@
 ## 4. 核心约束
 
 1. **禁止访问闭源锚点**：`runtime/anchors/` 中的 `aegis-bot.js` 和 `titan-bot.wasm` 仅作为黑盒对手使用，**不得读取、打印、搜索或反编译**。
-2. **禁止运行 `npm run submit`**：避免将本地测试数据上传至官方线上榜单。
+2. **禁止在线提交**：仓库内置工具包已移除 `submit.mjs` 与 `npm run submit`；若使用原始官方工具包，仍禁止运行 `npm run submit`。
 3. **严格目录隔离**：控制端的文档与笔记不得放入被测 Agent 的工作区；离线评测也必须在干净的独立目录中进行，不能复用 Agent 工作区。
 4. **最终评测禁用 `--fast`**：开发调试时 Agent 可使用 `eval:fast` 快速自测，但正式计分一律使用严格沙箱模式，并核对报告中 `totals.games === 96` 且对手名单包含 `TitanBot`。
 

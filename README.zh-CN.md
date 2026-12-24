@@ -82,12 +82,11 @@
 
 环境要求：macOS/Linux、Docker、Node.js ≥ 22.3，以及至少一个已安装的 Harness（`pi`、`dsh` 或 `codex`）和对应 API Key 环境变量（如 `DEEPSEEK_API_KEY`）。
 
-工具包压缩包与实验归档**不在**本仓库中。运行前请把官方 `tank-trouble-v3-kit.tar.gz` 放到仓库根目录：
+工具包已随仓库提供（`tank-trouble-v3-kit.tar.gz`，已移除在线提交脚本）；实验归档（`runs/`）不入仓：
 
 ```bash
 git clone https://github.com/CarsonLLuo/tank-bench.git
 cd tank-bench
-cp /path/to/tank-trouble-v3-kit.tar.gz .
 
 # 构建被测 Agent 容器镜像
 docker build -t tank-bench-agent:1 scripts/sandbox
@@ -112,6 +111,7 @@ node scripts/tournament.mjs --mode 1v1
 ├── AGENT.md                       # 项目总览（唯一事实来源）
 ├── NEXTPLAN.md                    # 第二阶段计划：国产模型 × Harness
 ├── prompt.md                      # 所有被测 Agent 共用的首轮提示词
+├── tank-trouble-v3-kit.tar.gz     # Tank Trouble v3.1.1 工具包（已移除在线 submit）
 ├── scripts/
 │   ├── run.mjs                    # 解包 → 容器 → 运行 Harness → 归档
 │   ├── sandbox/                   # Dockerfile + 模型 API 单一出口网关
@@ -121,12 +121,12 @@ node scripts/tournament.mjs --mode 1v1
 └── assets/readme/                 # README 使用的 GIF 与图表
 ```
 
-不入仓内容：`runs/`（实验归档与日志）、`kit/`、`tank-trouble-v3-kit.tar.gz`。
+不入仓内容：`runs/`（实验归档与日志）与解包后的 `kit/` 工作副本。
 
 ## 核心红线
 
 - **闭源锚点必须保持黑盒**：`runtime/anchors/aegis-bot.js` 与 `runtime/anchors/titan-bot.wasm` 只能作为对手调用，禁止读取、打印、搜索或反编译。
-- **受控评测全程禁止运行 `npm run submit`**。
+- **不包含在线提交功能**：仓库内置工具包已删除 `submit.mjs` 与 `npm run submit` 脚本，本仓库不会向任何榜单上传结果。
 - **严格工作区隔离**：控制端文档不得进入被测 Agent 工作区；离线评测必须在独立目录、用干净工具包执行。
 - **正式成绩禁用 `--fast`**：报告需核对 `totals.games === 96` 且对手名单包含 `TitanBot`。
 
@@ -143,6 +143,6 @@ node scripts/tournament.mjs --mode 1v1
 
 ## 数据与完整报告
 
-实验归档（`runs/`）与工具包压缩包均未纳入 git。首轮实验的交互式学术报告发布在 **[tank-bench.pages.dev](https://tank-bench.pages.dev/)**（英文版：[/en/](https://tank-bench.pages.dev/en/)）。
+实验归档（`runs/`）未纳入 git；工具包随仓库提供并已移除在线 `submit` 流程。首轮实验的交互式学术报告发布在 **[tank-bench.pages.dev](https://tank-bench.pages.dev/)**（英文版：[/en/](https://tank-bench.pages.dev/en/)）。
 
 完整的项目说明、协议细节与约束见 **[AGENT.md](AGENT.md)**（唯一事实来源）。

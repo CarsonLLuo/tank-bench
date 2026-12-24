@@ -82,12 +82,11 @@ Read the full interactive report: **[tank-bench.pages.dev](https://tank-bench.pa
 
 Requirements: macOS/Linux, Docker, Node.js ≥ 22.3, and at least one harness installed (`pi`, `dsh`, or `codex`) with the matching API key in the environment (e.g. `DEEPSEEK_API_KEY`).
 
-The benchmark kit and run archives are **not** in this repository. Put the official `tank-trouble-v3-kit.tar.gz` in the repository root before running anything:
+The Tank Trouble v3 kit is bundled in this repository as `tank-trouble-v3-kit.tar.gz` with its online submission script removed. Run archives (`runs/`) are not committed:
 
 ```bash
 git clone https://github.com/CarsonLLuo/tank-bench.git
 cd tank-bench
-cp /path/to/tank-trouble-v3-kit.tar.gz .
 
 # Build the agent container image
 docker build -t tank-bench-agent:1 scripts/sandbox
@@ -112,6 +111,7 @@ node scripts/tournament.mjs --mode 1v1
 ├── AGENT.md                       # Project overview (single source of truth, Chinese)
 ├── NEXTPLAN.md                    # Phase 2 plan: Chinese models × harnesses
 ├── prompt.md                      # Shared first-turn prompt given to every agent
+├── tank-trouble-v3-kit.tar.gz     # Tank Trouble v3.1.1 kit (online submit removed)
 ├── scripts/
 │   ├── run.mjs                    # Unpack → container → harness → archive
 │   ├── sandbox/                   # Dockerfile + single-exit API gateway
@@ -121,12 +121,12 @@ node scripts/tournament.mjs --mode 1v1
 └── assets/readme/                 # GIFs and chart used in this README
 ```
 
-Not committed: `runs/` (experiment archives and logs) and `kit/` / `tank-trouble-v3-kit.tar.gz`.
+Not committed: `runs/` (experiment archives and logs) and the unpacked `kit/` working copy.
 
 ## Guardrails
 
 - **Closed-source anchors stay black-box.** `runtime/anchors/aegis-bot.js` and `runtime/anchors/titan-bot.wasm` may only be played against; reading, printing, searching, or disassembling them is prohibited.
-- **Never run `npm run submit`** during controlled evaluation.
+- **No leaderboard uploads.** The bundled kit has the original `submit.mjs` and `npm run submit` script removed; nothing in this repository uploads results online.
 - **Workspace isolation is strict.** Control-side docs never enter the agent workspace, and offline evaluation always runs in a fresh directory with a clean kit.
 - **Formal scores use the strict sandbox**, never `--fast`; every report is checked for `totals.games === 96` and `TitanBot` in the opponent list.
 
@@ -143,6 +143,6 @@ Phase 1 (DeepSeek-V4.1-Flash × 3 harnesses × 3 efforts) is complete. Phase 2 e
 
 ## Data and the full report
 
-Experiment archives (`runs/`) and the benchmark kit are intentionally excluded from git. The interactive report for the first campaign is published at **[tank-bench.pages.dev](https://tank-bench.pages.dev/)** (English: [/en/](https://tank-bench.pages.dev/en/)).
+Experiment archives (`runs/`) are excluded from git; the kit tarball is included with the online `submit` flow stripped out. The interactive report for the first campaign is published at **[tank-bench.pages.dev](https://tank-bench.pages.dev/)** (English: [/en/](https://tank-bench.pages.dev/en/)).
 
 For the complete project specification, protocol details, and constraints, see **[AGENT.md](AGENT.md)** (Chinese; canonical).
